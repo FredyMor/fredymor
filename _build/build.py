@@ -745,7 +745,8 @@ for _p in ["ludopatia", "vida-con-sentido"]:
         open(_f, "w", encoding="utf-8").write(_h)
 
 # sitemap + robots
-urls = [f"{BASE}/", f"{BASE}/diplomado/"] + PAGES
+import glob as _g
+urls = [f"{BASE}/", f"{BASE}/diplomado/"] + PAGES + [f"{BASE}/articulos/{os.path.basename(os.path.dirname(x))}/" for x in sorted(_g.glob(os.path.join(ROOT, "articulos", "*", "index.html")))]
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
