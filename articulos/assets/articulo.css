@@ -40,6 +40,12 @@ a{color:var(--verde)}
 .cuerpo p.primero::first-letter{float:left;font-family:var(--serif);font-weight:700;color:var(--verde);font-size:4.1em;line-height:.82;padding:.06em .1em 0 0}
 .destacado{margin:1.6em 0;padding:4px 0 4px 22px;border-left:3px solid var(--verde);font-style:italic;font-size:1.12em;line-height:1.55;color:var(--verde-2);text-indent:0}
 
+.video{margin:30px 0 0;text-align:center}
+.video-etq{font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);font-weight:600;margin-bottom:10px}
+.video-marco{position:relative;max-width:240px;margin:0 auto;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:var(--verde-2);border-bottom:3px solid var(--oro)}
+.video-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video figcaption{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--tinta-2);margin-top:10px}
+
 .herramientas{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0}
 .boton{font-family:var(--sans);font-size:14.5px;font-weight:500;text-decoration:none;padding:11px 18px;border-radius:3px;border:1px solid var(--verde);color:var(--verde);background:#fff}
 .boton.lleno{background:var(--verde);color:#fff}
@@ -64,7 +70,7 @@ a{color:var(--verde)}
   .hoja{padding-top:20px}
   .cuerpo{margin-top:22px;padding-top:18px}
   .recuadro{margin-top:22px}
-  .herramientas{display:none}
+  .herramientas,.video{display:none}
   .hoja{padding:26px 22mm 0;max-width:none}
   .cabecera-in,.pie-in{max-width:none;padding-left:22mm;padding-right:22mm}
   .recuadro,.autor{break-inside:avoid}

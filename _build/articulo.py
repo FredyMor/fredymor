@@ -16,6 +16,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("txt"); ap.add_argument("slug")
 ap.add_argument("--destacado", default=""); ap.add_argument("--antes", type=int, default=-1)
 ap.add_argument("--seccion", default="Artículo de opinión")
+ap.add_argument("--video", default="", help="ID de YouTube (Short o video)")
+ap.add_argument("--video-fecha", default="")
 a = ap.parse_args()
 
 lines = [l.strip() for l in open(a.txt, encoding="utf-8-sig").read().replace("\r", "").split("\n") if l.strip()]
@@ -38,7 +40,7 @@ cita = f"{autor.split()[-2] if len(autor.split())>2 else autor.split()[-1]}"
 apellidos = " ".join(autor.split()[-2:]); inicial = autor.split()[0][0]
 cita_apa = f"{apellidos}, {inicial}. ({anio}, {dia} de {mes}). <i>{html.escape(titulo)}</i>. {url}"
 desc = parrafos[0][:155].rsplit(" ", 1)[0] + "…"
-wa_txt = f"{titulo}, artículo de {autor}: {url}"
+wa_txt = f"{titulo}, artículo de {autor}: {url}" + (f" · Video: https://youtube.com/shorts/{a.video}" if a.video else "")
 
 cuerpo = []
 for i, p in enumerate(parrafos):
@@ -50,6 +52,18 @@ for i, p in enumerate(parrafos):
 ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": titulo, "datePublished": iso,
       "inLanguage": "es", "author": {"@type": "Person", "name": autor, "jobTitle": "Psicólogo", "url": f"{BASE}/"},
       "url": url, "wordCount": palabras, "image": f"{url}portada.jpg"}
+video_html = ""
+if a.video:
+    yt = f"https://youtube.com/shorts/{a.video}"
+    ld["video"] = {"@type": "VideoObject", "name": f"{titulo} · resumen en video", "description": desc,
+                   "thumbnailUrl": f"https://i.ytimg.com/vi/{a.video}/hqdefault.jpg",
+                   "uploadDate": a.video_fecha or iso, "embedUrl": f"https://www.youtube-nocookie.com/embed/{a.video}",
+                   "contentUrl": yt}
+    video_html = f"""    <figure class="video">
+      <div class="video-etq">Resumen en video · menos de 1 minuto</div>
+      <div class="video-marco"><iframe src="https://www.youtube-nocookie.com/embed/{a.video}?rel=0" title="{html.escape(titulo)} · resumen en video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figcaption>¿Prefieres verlo en YouTube? <a href="{yt}">Abrir el video</a> y suscríbete para el próximo artículo.</figcaption>
+    </figure>"""
 
 page = f"""<!doctype html>
 <html lang="es">
@@ -84,12 +98,13 @@ page = f"""<!doctype html>
     <div class="filete"></div>
     <div class="autoria"><strong>{html.escape(autor)}</strong>Psicólogo · Magíster en Asesoría Familiar</div>
     <div class="datos"><time datetime="{iso}">{fecha}</time><span>{minutos} min de lectura</span></div>
+{video_html}
     <div class="cuerpo">
 {chr(10).join(cuerpo)}
     </div>
   </article>
   <div class="herramientas">
-    <a class="boton lleno" href="https://wa.me/?text={html.escape(wa_txt).replace(' ', '%20')}">Compartir por WhatsApp</a>
+    <a class="boton lleno" href="https://wa.me/?text={__import__('urllib.parse').parse.quote(wa_txt)}">Compartir por WhatsApp</a>
     <a class="boton" href="{a.slug}.pdf" download>Descargar PDF</a>
   </div>
   <section class="recuadro"><h2>Cómo citar este artículo</h2>{cita_apa}</section>
