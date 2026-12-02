@@ -511,7 +511,6 @@ article("agotamiento-digital-que-hacer",
 <p>El agotamiento digital rara vez se resuelve con fuerza de voluntad individual, porque las reglas las pone el sistema: el jefe que escribe de noche, la familia que espera respuesta inmediata, el colegio que informa todo por grupo. Por eso los cambios que funcionan son conversaciones: con tu equipo sobre horarios de respuesta, con tu pareja sobre pantallas en la mesa, con tus hijos sobre un acuerdo que aplique a todos, adultos incluidos. Cuando el sistema cambia una regla, el esfuerzo individual deja de ser una batalla diaria.</p>
 <h2>Cuándo pedir ayuda</h2>
 <p>Si el cansancio viene con insomnio sostenido, pérdida de interés por cosas que disfrutabas, irritabilidad que afecta tus relaciones o la sensación de no poder parar aunque quieras, vale la pena una consulta. No tiene que ser un proceso largo: a veces bastan unas sesiones para reorganizar el sistema.</p>
-<div class="callout"><b>Charla gratuita: Estrategias en la era digital</b>El lunes 30 de noviembre de 2026 a las 6 p. m. (hora Colombia) doy una conferencia online gratuita sobre agotamiento por hiperconectividad digital, con enfoque sistémico. Cupos limitados con inscripción previa.<br><a class="btn btn-primary" href="{BASE}/#charla">Inscribirme a la charla</a></div>
 {VCS_CALL}
 """, "vcs")
 
